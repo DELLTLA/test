@@ -1,0 +1,134 @@
+<!DOCTYPE html>
+<html lang="th">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>สมุนไพร.exe - แบบทดสอบวิชาสมุนไพร</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+  <!-- desktop background -->
+  <div class="desktop">
+    
+    <!-- desktop icon -->
+    <div class="desktop-icon" id="deskIcon">
+      <div class="desktop-icon-img"><img src="/Untitled_Folder/OIP_(1).jpeg" alt="" width="50" height="50"></div>
+      <div class="desktop-icon-label">สมุนไพร.exe</div>
+    </div>
+
+    <!-- ===================== MAIN WINDOW ===================== -->
+    <div class="win95-window" id="mainWindow">
+      <div class="title-bar">
+        <div class="title-bar-text">
+          <span class="title-icon"><img src="/Untitled_Folder/OIF.jpeg" alt="" width="50" height="50"></span> สมุนไพร.exe - แบบทดสอบวิชาสมุนไพร
+        </div>
+        <div class="title-bar-controls">
+          <button class="tb-btn" id="minimizeBtn" aria-label="minimize">_</button>
+          <button class="tb-btn" id="maximizeBtn" aria-label="maximize">▢</button>
+          <button class="tb-btn tb-close" id="closeBtn" aria-label="close">×</button>
+        </div>
+      </div>
+
+      <div class="menu-bar">
+        <span class="menu-item">แฟ้ม(<u>F</u>)</span>
+        <span class="menu-item">แก้ไข(<u>E</u>)</span>
+        <span class="menu-item">มุมมอง(<u>V</u>)</span>
+        <span class="menu-item">ช่วยเหลือ(<u>H</u>)</span>
+      </div>
+
+      <div class="window-body" id="windowBody">
+
+        <!-- ============ START SCREEN ============ -->
+        <section id="startScreen" class="screen">
+          <div class="start-panel">
+            <div class="start-icon">:3</div>
+            <h1>แบบทดสอบวิชา "สมุนไพร"</h1>
+            <p class="subtitle">ระดับมัธยมศึกษาตอนปลาย &middot; 30 ข้อ &middot; ปรนัย 4 ตัวเลือก</p>
+
+            <div class="sunken-panel info-panel">
+              <p>&raquo; ตอบคำถามทีละข้อ ระบบจะแจ้งผลทันทีว่า <b>"ถูก"</b> หรือ <b>"ผิด"</b> พร้อมคำอธิบาย</p>
+              <p>&raquo; คะแนนและความคืบหน้าจะแสดงที่แถบสถานะด้านล่าง</p>
+              <p>&raquo; เมื่อทำครบทุกข้อ ระบบจะสรุปผลคะแนนรวมให้</p>
+            </div>
+
+            <button class="win95-btn big-btn" id="startBtn">▶ เริ่มทำแบบทดสอบ</button>
+          </div>
+        </section>
+
+        <!-- ============ QUIZ SCREEN ============ -->
+        <section id="quizScreen" class="screen hidden">
+
+          <div class="quiz-toolbar sunken-panel">
+            <span id="questionCounter">ข้อ 1 / 30</span>
+            <div class="progress-track">
+              <div class="progress-fill" id="progressFill"></div>
+            </div>
+            <span id="scoreLabel">คะแนน: 0</span>
+          </div>
+
+          <div class="sunken-panel question-panel">
+            <p class="question-text" id="questionText"></p>
+          </div>
+
+          <div class="choices-list" id="choicesList"></div>
+
+          <div class="feedback-area" id="feedbackArea"></div>
+
+          <div class="quiz-nav">
+            <button class="win95-btn" id="nextBtn" disabled>ข้อถัดไป ▶</button>
+          </div>
+        </section>
+
+        <!-- ============ RESULT SCREEN ============ -->
+        <section id="resultScreen" class="screen hidden">
+          <div class="start-panel">
+            <div class="start-icon" id="resultIcon">:3</div>
+            <h1>สรุปผลการทดสอบ</h1>
+
+            <div class="sunken-panel info-panel result-panel">
+              <p class="result-line">คะแนนที่ได้: <b id="finalScore">0</b> / 30</p>
+              <p class="result-line">คิดเป็นร้อยละ: <b id="finalPercent">0%</b></p>
+              <p class="result-line" id="resultComment"></p>
+            </div>
+
+            <div class="result-buttons">
+              <button class="win95-btn" id="reviewBtn"> ดูเฉลยทั้งหมด</button>
+              <button class="win95-btn" id="restartBtn"> ทำแบบทดสอบใหม่</button>
+            </div>
+          </div>
+        </section>
+
+        <!-- ============ REVIEW SCREEN ============ -->
+        <section id="reviewScreen" class="screen hidden">
+          <div class="sunken-panel review-list" id="reviewList"></div>
+          <div class="quiz-nav">
+            <button class="win95-btn" id="backToResultBtn">◀ กลับไปหน้าสรุปผล</button>
+          </div>
+        </section>
+
+      </div>
+
+      <div class="status-bar">
+        <div class="status-bar-field" id="statusLeft">พร้อมใช้งาน</div>
+        <div class="status-bar-field" id="statusRight">วิชาสมุนไพร ม.ปลาย</div>
+      </div>
+    </div>
+    <!-- ===================== END MAIN WINDOW ===================== -->
+
+  </div>
+
+  <!-- taskbar -->
+  <div class="taskbar">
+    <button class="start-button" id="startMenuBtn">
+      <span class="start-flag">Start</span>
+    </button>
+    <div class="taskbar-sep"></div>
+    <button class="taskbar-app active" id="taskbarApp"> สมุนไพร.exe - แบบทดสอบวิชาสมุนไพร</button>
+    <div class="taskbar-clock" id="clock">12:00 PM</div>
+  </div>
+
+  <script src="questions.js"></script>
+  <script src="script.js"></script>
+</body>
+</html>

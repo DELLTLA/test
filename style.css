@@ -1,0 +1,547 @@
+/* ==========================================================
+   Windows 95 Classic Theme - แบบทดสอบวิชาสมุนไพร
+   ========================================================== */
+
+@font-face {
+  font-family: 'Tahoma95';
+  src: local('Tahoma'), local('Segoe UI');
+}
+
+:root {
+  --win-gray: #c0c0c0;
+  --win-gray-dark: #808080;
+  --win-gray-darker: #404040;
+  --win-gray-light: #dfdfdf;
+  --win-white: #ffffff;
+  --win-blue: #000080;
+  --win-blue-light: #1084d0;
+  --win-black: #000000;
+  --win-teal: #008080;
+  --win-green-correct: #006400;
+  --win-red-wrong: #aa0000;
+  --font-main: 'MS Sans Serif', 'Tahoma95', Tahoma, Geneva, sans-serif;
+}
+
+* {
+  box-sizing: border-box;
+}
+
+html, body {
+  height: 100%;
+  margin: 0;
+  padding: 0;
+  font-family: var(--font-main);
+  font-size: 13px;
+  -webkit-font-smoothing: none;
+  overflow: hidden;
+}
+
+body {
+  background: var(--win-teal);
+ 
+}
+
+/* ---------- Desktop background ---------- */
+.desktop {
+  width: 100%;
+  height: 100vh;
+   background-image: url(https://tse1.mm.bing.net/th/id/OIP.ByEyHBDqtEnN8QL5RLXnqAHaEK?r=0&rs=1&pid=ImgDetMain&o=7&rm=3) ;
+  /* background-image:
+    repeating-linear-gradient(45deg, rgba(255,255,255,0.02) 0px, rgba(255,255,255,0.02) 1px, transparent 1px, transparent 40px);
+  position: relative; */
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 16px;
+  padding-bottom: 46px;
+}
+
+.desktop-icon {
+  position: absolute;
+  top: 16px;
+  left: 16px;
+  width: 76px;
+  text-align: center;
+  color: white;
+  cursor: pointer;
+  user-select: none;
+}
+.desktop-icon-img {
+  font-size: 32px;
+  line-height: 1;
+  filter: drop-shadow(1px 1px 0 #000);
+}
+.desktop-icon-label {
+  margin-top: 4px;
+  font-size: 12px;
+  text-shadow: 1px 1px 1px #000;
+}
+
+/* ---------- Window chrome ---------- */
+.win95-window {
+  width: min(880px, 96vw);
+  max-height: 92vh;
+  background: var(--win-gray);
+  border: 2px solid var(--win-white);
+  border-right-color: var(--win-black);
+  border-bottom-color: var(--win-black);
+  box-shadow:
+    inset -1px -1px 0 var(--win-gray-darker),
+    inset 1px 1px 0 var(--win-gray-light),
+    2px 2px 6px rgba(0,0,0,0.5);
+  display: flex;
+  flex-direction: column;
+}
+
+.title-bar {
+  background: linear-gradient(90deg, var(--win-blue) 0%, var(--win-blue-light) 100%);
+  color: white;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  padding: 3px 3px 3px 6px;
+  font-weight: bold;
+  user-select: none;
+}
+.title-bar-text {
+  font-size: 13px;
+  white-space: nowrap;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  display: flex;
+  align-items: center;
+  gap: 6px;
+}
+.title-icon { font-size: 13px; }
+
+.title-bar-controls {
+  display: flex;
+  gap: 2px;
+}
+.tb-btn {
+  width: 18px;
+  height: 16px;
+  background: var(--win-gray);
+  border: 1px solid var(--win-white);
+  border-right-color: var(--win-black);
+  border-bottom-color: var(--win-black);
+  font-family: var(--font-main);
+  font-size: 11px;
+  font-weight: bold;
+  line-height: 1;
+  color: black;
+  cursor: pointer;
+  padding: 0;
+}
+.tb-btn:active {
+  border-color: var(--win-black);
+  border-right-color: var(--win-white);
+  border-bottom-color: var(--win-white);
+}
+.tb-close { font-weight: bold; }
+
+.menu-bar {
+  background: var(--win-gray);
+  border-bottom: 1px solid var(--win-gray-dark);
+  padding: 3px 6px;
+  display: flex;
+  gap: 14px;
+  font-size: 12px;
+  user-select: none;
+}
+.menu-item { cursor: default; }
+.menu-item:hover { background: var(--win-blue); color: white; padding: 0 2px; }
+
+.window-body {
+  background: var(--win-gray);
+  padding: 10px;
+  flex: 1;
+  overflow-y: auto;
+  min-height: 420px;
+  max-height: 68vh;
+}
+
+.status-bar {
+  display: flex;
+  border-top: 1px solid var(--win-gray-light);
+  padding: 3px 4px;
+  gap: 6px;
+}
+.status-bar-field {
+  flex: 1;
+  background: var(--win-gray);
+  border: 1px solid var(--win-gray-dark);
+  border-right-color: var(--win-white);
+  border-bottom-color: var(--win-white);
+  padding: 2px 8px;
+  font-size: 11px;
+}
+#statusRight { flex: 0 0 auto; }
+
+/* ---------- Sunken panel (like list boxes / text areas) ---------- */
+.sunken-panel {
+  background: var(--win-white);
+  border: 2px solid var(--win-gray-dark);
+  border-right-color: var(--win-white);
+  border-bottom-color: var(--win-white);
+  box-shadow: inset 1px 1px 0 var(--win-black);
+  padding: 10px 12px;
+}
+
+/* ---------- Buttons ---------- */
+.win95-btn {
+  background: var(--win-gray);
+  border: 2px solid var(--win-white);
+  border-right-color: var(--win-black);
+  border-bottom-color: var(--win-black);
+  box-shadow: inset -1px -1px 0 var(--win-gray-darker), inset 1px 1px 0 var(--win-gray-light);
+  padding: 6px 16px;
+  font-family: var(--font-main);
+  font-size: 13px;
+  cursor: pointer;
+  color: black;
+}
+.win95-btn:active:not(:disabled) {
+  border-color: var(--win-black);
+  border-right-color: var(--win-white);
+  border-bottom-color: var(--win-white);
+  box-shadow: inset 1px 1px 0 var(--win-black);
+  padding: 7px 15px 5px 17px;
+}
+.win95-btn:disabled {
+  color: var(--win-gray-dark);
+  text-shadow: 1px 1px 0 var(--win-gray-light);
+  cursor: default;
+}
+.win95-btn:focus-visible {
+  outline: 1px dotted #000;
+  outline-offset: -4px;
+}
+.big-btn {
+  font-size: 15px;
+  font-weight: bold;
+  padding: 10px 26px;
+}
+
+/* ==========================================================
+   Screens
+   ========================================================== */
+.screen { animation: fadeIn 0.12s ease-in; }
+.hidden { display: none !important; }
+@keyframes fadeIn { from { opacity: 0.4; } to { opacity: 1; } }
+
+.start-panel {
+  text-align: center;
+  padding: 18px 10px;
+}
+.start-icon {
+  font-size: 46px;
+  margin-bottom: 8px;
+}
+.start-panel h1 {
+  font-size: 20px;
+  margin: 6px 0 2px;
+  color: var(--win-black);
+}
+.subtitle {
+  font-size: 12px;
+  color: var(--win-gray-darker);
+  margin-bottom: 16px;
+}
+.info-panel {
+  text-align: left;
+  max-width: 560px;
+  margin: 0 auto 20px;
+  font-size: 13px;
+  line-height: 1.9;
+}
+.info-panel p { margin: 4px 0; }
+
+/* ---------- Quiz toolbar ---------- */
+.quiz-toolbar {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  padding: 6px 10px;
+  margin-bottom: 10px;
+  font-weight: bold;
+  font-size: 12px;
+}
+.progress-track {
+  flex: 1;
+  height: 16px;
+  background: var(--win-white);
+  border: 1px solid var(--win-gray-dark);
+  box-shadow: inset 1px 1px 0 var(--win-black);
+  padding: 2px;
+}
+.progress-fill {
+  height: 100%;
+  width: 0%;
+  background: repeating-linear-gradient(90deg, var(--win-blue) 0px, var(--win-blue) 8px, var(--win-blue-light) 8px, var(--win-blue-light) 10px);
+  transition: width 0.2s ease;
+}
+
+.question-panel {
+  margin-bottom: 12px;
+  min-height: 70px;
+}
+.question-text {
+  margin: 0;
+  font-size: 15px;
+  line-height: 1.6;
+  font-weight: bold;
+  color: var(--win-black);
+}
+
+.choices-list {
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+  margin-bottom: 12px;
+}
+
+.choice-btn {
+  display: flex;
+  align-items: flex-start;
+  gap: 10px;
+  text-align: left;
+  background: var(--win-gray);
+  border: 2px solid var(--win-white);
+  border-right-color: var(--win-black);
+  border-bottom-color: var(--win-black);
+  box-shadow: inset -1px -1px 0 var(--win-gray-darker), inset 1px 1px 0 var(--win-gray-light);
+  padding: 8px 12px;
+  font-family: var(--font-main);
+  font-size: 13px;
+  line-height: 1.5;
+  cursor: pointer;
+  color: black;
+  width: 100%;
+}
+.choice-btn:hover:not(:disabled) {
+  background: #d4d4f5;
+}
+.choice-btn:active:not(:disabled) {
+  border-color: var(--win-black);
+  border-right-color: var(--win-white);
+  border-bottom-color: var(--win-white);
+  box-shadow: inset 1px 1px 0 var(--win-black);
+}
+.choice-btn:disabled {
+  cursor: default;
+}
+.choice-letter {
+  font-weight: bold;
+  flex: 0 0 auto;
+  background: var(--win-white);
+  border: 1px solid var(--win-gray-dark);
+  width: 20px;
+  height: 20px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 12px;
+}
+.choice-text { flex: 1; padding-top: 1px; }
+
+.choice-btn.correct-answer {
+  background: #c9f7c9;
+  border: 2px solid var(--win-green-correct);
+  box-shadow: inset 0 0 0 1px var(--win-green-correct);
+}
+.choice-btn.correct-answer .choice-letter {
+  background: var(--win-green-correct);
+  color: white;
+}
+.choice-btn.wrong-answer {
+  background: #ffd0d0;
+  border: 2px solid var(--win-red-wrong);
+  box-shadow: inset 0 0 0 1px var(--win-red-wrong);
+}
+.choice-btn.wrong-answer .choice-letter {
+  background: var(--win-red-wrong);
+  color: white;
+}
+
+/* ---------- Feedback area (dialog style) ---------- */
+.feedback-area {
+  min-height: 10px;
+  margin-bottom: 10px;
+}
+.feedback-box {
+  border: 2px solid var(--win-black);
+  padding: 10px 12px;
+  display: flex;
+  gap: 10px;
+  align-items: flex-start;
+  box-shadow: 2px 2px 0 rgba(0,0,0,0.25);
+}
+.feedback-box.correct {
+  background: #e6ffe6;
+  border-color: var(--win-green-correct);
+}
+.feedback-box.wrong {
+  background: #ffe8e8;
+  border-color: var(--win-red-wrong);
+}
+.feedback-icon {
+  font-size: 22px;
+  flex: 0 0 auto;
+}
+.feedback-title {
+  font-weight: bold;
+  font-size: 14px;
+  margin: 0 0 4px;
+}
+.feedback-box.correct .feedback-title { color: var(--win-green-correct); }
+.feedback-box.wrong .feedback-title { color: var(--win-red-wrong); }
+.feedback-text {
+  margin: 0;
+  font-size: 12.5px;
+  line-height: 1.6;
+  color: #202020;
+}
+
+.quiz-nav {
+  display: flex;
+  justify-content: flex-end;
+}
+
+/* ---------- Result screen ---------- */
+.result-panel { max-width: 420px; }
+.result-line {
+  font-size: 14px;
+  margin: 6px 0;
+}
+.result-buttons {
+  display: flex;
+  gap: 10px;
+  justify-content: center;
+}
+
+/* ---------- Review screen ---------- */
+.review-list {
+  max-height: 58vh;
+  overflow-y: auto;
+  margin-bottom: 10px;
+}
+.review-item {
+  border-bottom: 1px dashed var(--win-gray-dark);
+  padding: 10px 4px;
+}
+.review-item:last-child { border-bottom: none; }
+.review-q {
+  font-weight: bold;
+  font-size: 13px;
+  margin-bottom: 6px;
+}
+.review-status {
+  display: inline-block;
+  font-size: 11px;
+  font-weight: bold;
+  padding: 1px 6px;
+  margin-left: 6px;
+  border: 1px solid;
+}
+.review-status.ok { color: var(--win-green-correct); border-color: var(--win-green-correct); background: #e6ffe6; }
+.review-status.bad { color: var(--win-red-wrong); border-color: var(--win-red-wrong); background: #ffe8e8; }
+.review-answer { font-size: 12.5px; margin: 3px 0; }
+.review-explain { font-size: 12px; color: #444; margin-top: 4px; line-height: 1.6; }
+
+/* ---------- Taskbar ---------- */
+.taskbar {
+  position: fixed;
+  left: 0;
+  right: 0;
+  bottom: 0;
+  height: 34px;
+  background: var(--win-gray);
+  border-top: 2px solid var(--win-gray-light);
+  display: flex;
+  align-items: center;
+  padding: 3px 4px;
+  gap: 4px;
+  z-index: 50;
+}
+.start-button {
+  display: flex;
+  align-items: center;
+  gap: 5px;
+  background: var(--win-gray);
+  border: 2px solid var(--win-white);
+  border-right-color: var(--win-black);
+  border-bottom-color: var(--win-black);
+  box-shadow: inset -1px -1px 0 var(--win-gray-darker), inset 1px 1px 0 var(--win-gray-light);
+  padding: 3px 10px;
+  font-weight: bold;
+  font-size: 13px;
+  cursor: pointer;
+  height: 26px;
+}
+.start-flag { font-size: 14px; }
+.taskbar-sep {
+  width: 2px;
+  height: 22px;
+  background: var(--win-gray-dark);
+  box-shadow: 1px 0 0 var(--win-white);
+  margin: 0 2px;
+}
+.taskbar-app {
+  background: var(--win-gray-light);
+  border: 2px solid var(--win-black);
+  border-right-color: var(--win-gray-light);
+  border-bottom-color: var(--win-gray-light);
+  box-shadow: inset 1px 1px 0 var(--win-gray-dark);
+  padding: 3px 12px;
+  font-size: 12px;
+  height: 26px;
+  cursor: default;
+  max-width: 320px;
+  overflow: hidden;
+  text-overflow: ellipsis;
+  white-space: nowrap;
+}
+.taskbar.active .taskbar-app { background: var(--win-gray-light); }
+.taskbar-clock {
+  margin-left: auto;
+  background: var(--win-gray);
+  border: 1px solid var(--win-gray-dark);
+  border-right-color: var(--win-white);
+  border-bottom-color: var(--win-white);
+  box-shadow: inset 1px 1px 0 var(--win-black);
+  padding: 4px 10px;
+  font-size: 12px;
+  height: 26px;
+  display: flex;
+  align-items: center;
+}
+
+/* ---------- Scrollbars, Win95-ish ---------- */
+.window-body::-webkit-scrollbar,
+.review-list::-webkit-scrollbar {
+  width: 16px;
+}
+.window-body::-webkit-scrollbar-track,
+.review-list::-webkit-scrollbar-track {
+  background: var(--win-gray);
+  border-left: 1px solid var(--win-gray-dark);
+}
+.window-body::-webkit-scrollbar-thumb,
+.review-list::-webkit-scrollbar-thumb {
+  background: var(--win-gray);
+  border: 2px solid var(--win-white);
+  border-right-color: var(--win-black);
+  border-bottom-color: var(--win-black);
+}
+
+/* ---------- Responsive ---------- */
+@media (max-width: 600px) {
+  .desktop { padding: 6px; padding-bottom: 40px; }
+  .win95-window { width: 100%; max-height: 94vh; }
+  .window-body { min-height: 300px; padding: 8px; }
+  .desktop-icon { display: none; }
+  .start-panel h1 { font-size: 17px; }
+  .quiz-toolbar { flex-wrap: wrap; gap: 6px; }
+  .result-buttons { flex-direction: column; }
+}
